@@ -1,0 +1,37 @@
+# Project: BrowniaMotion
+# Makefile created by Red Panda C++ 3.2.2958
+
+CXX      = "aarch64-w64-mingw32-clang++.exe"
+CC       = "aarch64-w64-mingw32-clang.exe"
+WINDRES  = "aarch64-w64-mingw32-windres.exe"
+RM       = del /q /f
+CD       = cd /d
+LIBS     = "-Wl,utf8init.o" "-Wl,utf8manifest.o"
+INCS     = 
+CXXINCS  = 
+CXXFLAGS = $(CXXINCS) "-pedantic" "-g3" "-pipe" "-Wall" "-Wextra" "-D_DEBUG"
+CFLAGS   = $(INCS) "-pedantic" "-g3" "-pipe" "-Wall" "-Wextra" "-D_DEBUG"
+WINDRESFLAGS = 
+RES      = BrowniaMotion_private.res
+OBJ      = main.o $(RES)
+BIN      = BrowniaMotion.exe
+LINKOBJ  = "main.o" "BrowniaMotion_private.res"
+CLEANOBJ = "main.o" "BrowniaMotion_private.res" "BrowniaMotion.exe"
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	-$(RM) $(CLEANOBJ) >NUL 2>&1
+
+BrowniaMotion.exe: $(OBJ)
+
+	$(CXX) $(LINKOBJ) -o "BrowniaMotion.exe" $(LIBS)
+
+main.o: main.cpp
+	$(CXX) -c "main.cpp" -o "main.o" $(CXXFLAGS) 
+
+BrowniaMotion_private.res: BrowniaMotion_private.rc 
+	$(WINDRES) -i "BrowniaMotion_private.rc" --input-format=rc -o "BrowniaMotion_private.res" -O coff $(WINDRESFLAGS) 
+
